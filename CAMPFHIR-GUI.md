@@ -1,6 +1,6 @@
 ## What is included in the Graphical User Interface
 
-CAMP FHIR Graphical User Interface (GUI) is essentially an [Eclipse](https://www.eclipse.org/home/whatis/) workspace, with two modules included in the workspace 1) CAMP FHIR, that transforms relational structures into FHIR format and 2) [DBeaver](https://dbeaver.io/about/), a universal database tool used for manipulating the source data and creating the relational structures for CAMP FHIR to transform. If you have experience with JSON and would prefer to edit and run CAMP FHIR from a terminal that documentation is available under CAMPFHIR Commandline. 
+CAMP FHIR Graphical User Interface (GUI) is essentially an [Eclipse](https://www.eclipse.org/home/whatis/) workspace, with two modules included in the workspace 1) CAMP FHIR, that transforms relational structures into FHIR format and 2) [DBeaver](https://dbeaver.io/about/), a universal database tool used for manipulating the source data and creating the relational structures for CAMP FHIR to transform. If you have experience with JSON and would prefer to edit and run CAMP FHIR from a terminal that documentation is available under [CAMPFHIR Command Line](https://github.com/NCTraCSIDSci/camp-fhir/wiki/CAMPFHIR-Command-Line). 
 
 ## Application Sub-components
 
