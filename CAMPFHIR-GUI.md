@@ -10,3 +10,10 @@ There are 3 main sections in the application:
 3. CAMP FHIR Configuration - The area provides an interface to configure CAMP FHIR. It allows you to setup a database connection, csv connection, or FHIR files for ingestion into CAMP FHIR and to provide a location for CAMPFHIR to write output.
 
 ![image](https://github.com/NCTraCSIDSci/camp-fhir/assets/10365411/64d3a434-a0c6-4c3d-a7f6-cb2706217dc2)
+
+## Running CAMP FHIR from GUI
+
+The CAMPFHIR panel in our GUI allows you to edit the configuration of CAMP FHIR. Here you will specify your database connections, output/input folders, file type and resources that you want to process. This includes specifying if whether you want to convert from FHIR to a relational schema or from a relational schema to FHIR. When you are ready clicking `Run CAMPFHIR` will run CAMPFHIR against the configurations that you have set.
+
+![image](https://github.com/NCTraCSIDSci/camp-fhir/assets/10365411/deb0db94-5809-40a2-8c3c-55ed05c4327b)
+
