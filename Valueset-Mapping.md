@@ -5,7 +5,7 @@ ValueSet mapping is the translation of a given common data model value,i.e. an A
 CAMPFHIR handles ValueSet mapping using YOUR relational database management system (RDBMS) by offering database TABLES that users run inside their RDBMS, likely the same database that hosts a user’s common data model. Below we will walk through a mapping example using the demo data that we provide as part of our releases.
 
 ## CAMPFHIR Mapping Table
-In the CAMPFHIR Workspace, the schema ‘CAMPFHIR’ contains a table named ‘CAMPFHIR_MAPPING_VALUESET’ this is the tabled that FieldSet Mapping View should be joined to for value code mappings. While some values may appear to semantically match (PERSON.GENDER for example), using the CAMPFHIR.CAMPFHIR_MAPPING_VALUESET table allows that code to expand with additional metadata needed by FHIR.  Let us look at an example of gender mapping from OMOP.PERSON:
+In the CAMPFHIR Workspace, the schema ‘CAMPFHIR’ contains a table named ‘CAMPFHIR_MAPPING_VALUESET’ this is the table that FieldSet Mapping Views should be joined to for value code mappings. An example on how to create this table is available for PCORnet [here.](https://raw.githubusercontent.com/NCTraCSIDSci/camp-fhir/master/scripts/Postgres/CAMPFHIR_Mapping_ValueSet_Pcornet_Postgres.sql). While some values may appear to semantically match (PERSON.GENDER for example), using the CAMPFHIR.CAMPFHIR_MAPPING_VALUESET table allows that code to expand with additional metadata needed by FHIR.  Let us look at an example of gender mapping from OMOP.PERSON:
 
 |     GENDER_CONCEPT_ID    |     GENDER_SOURCE_CONCEPT_ID    |     GENDER_SOURCE_VALUE    |
 |--------------------------|---------------------------------|----------------------------|
