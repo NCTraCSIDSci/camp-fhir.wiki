@@ -22,12 +22,15 @@ We can see from this data, that we have two rows that represent gender, with thr
 ## Example SQL Mapping Code
 
 ### SQL INSERT STATEMENTS FOR OMOP GENDER_CONCEPT_ID MAPPING:
-`INSERT INTO CAMPFHIR.campfhir_mapping_valueset(local_source, local_table, local_column, local_in_code, local_in_char, fhir_out_code, fhir_out_char, fhir_system, fhir_urn_oid_system, fhir_out_column, comments)
+```sql
+INSERT INTO CAMPFHIR.campfhir_mapping_valueset(local_source, local_table, local_column, local_in_code, local_in_char, fhir_out_code, fhir_out_char, fhir_system, fhir_urn_oid_system, fhir_out_column, comments)
   VALUES('OMOP', 'PERSON', 'GENDER_CONCEPT_ID', '8507', 'M', 'male', 'Male', 'http://hl7.org/fhir/ValueSet/administrative-gender', NULL, 'PAT_GENDER', 'OMOP_Connectathon')
-;`
-
-`INSERT INTO CAMPFHIR.campfhir_mapping_valueset(local_source, local_table, local_column, local_in_code, local_in_char, fhir_out_code, fhir_out_char, fhir_system, fhir_urn_oid_system, fhir_out_column, comments)
-  VALUES('OMOP', 'PERSON', 'GENDER_CONCEPT_ID', '8532', 'F', 'female', 'Female', 'http://hl7.org/fhir/ValueSet/administrative-gender', NULL, 'PAT_GENDER', 'OMOP_Connectathon')`
 ;
+```
+```sql
+INSERT INTO CAMPFHIR.campfhir_mapping_valueset(local_source, local_table, local_column, local_in_code, local_in_char, fhir_out_code, fhir_out_char, fhir_system, fhir_urn_oid_system, fhir_out_column, comments)
+  VALUES('OMOP', 'PERSON', 'GENDER_CONCEPT_ID', '8532', 'F', 'female', 'Female', 'http://hl7.org/fhir/ValueSet/administrative-gender', NULL, 'PAT_GENDER', 'OMOP_Connectathon')
+;
+```
 
 This is the basic process of mapping. In general, if a FHIR output requires a datatype that is an expanded set of information such as a [CodeableConcept](https://build.fhir.org/datatypes.html#CodeableConcept) or [ValueSet](https://build.fhir.org/valueset.html#valueset) (I’ve linked both these terms to HL7 FHIR documentation for more information) then adding the source values into the campfhir_mapping_valueset is likely necessary
