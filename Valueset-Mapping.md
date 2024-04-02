@@ -1,4 +1,4 @@
-## Value-set Mapping
+## What is Value-set Mapping?
 
 ValueSet mapping is the translation of a given common data model value,i.e. an Ambulatory Visit encounter type (field ENC_TYPE) in OMOP CDM is concept_code ‘OP’ (concept_id = 9202), and the equivalent value (or code) in HL7 FHIR is 'AMB'. In ValueSet mapping, CAMPFHIR must know that OP=AMB. These mappings may be less obvious and require subject matter experts or other domain knowledge to recognize that these two values are semantically the same or similar.
 CAMPFHIR handles ValueSet mapping using YOUR relational database management system (RDBMS) by offering database TABLES that users run inside their RDBMS, likely the same database that hosts a user’s common data model.
