@@ -4,11 +4,11 @@ FieldSet mapping is the translation of a given common data model field,i.e. birt
 
 CAMPFHIR handles FieldSet mapping using a relational database management system (RDBMS) by offering database VIEWS that users run inside their RDBMS, likely the same database that hosts a user’s common data model. We call these VIEWS of each HL7 FHIR resource ‘relational FHIR.’ A relational FHIR table is very wide (many columns) as it serves as a placeholder for each possible node in a FHIR resource. It is recommended to assay what data is available to map from, rather than examining each FHIR node.
 
-In this guide we are going to do FieldSet mapping for the FHIR resource ‘Patient’. The outcome of FieldSet mapping is a new database object, whether VIEW or a TABLE is up to the user, but most of this work will be done using SQL code. In our example, we can assess the PERSON table and pick out the column in which we have information to perform FieldSet mapping. 
+In this guide we are going to do FieldSet mapping for the FHIR resource ‘[Patient](https://hl7.org/fhir/R4B/patient.html)’. The outcome of FieldSet mapping is a new database object, whether VIEW or a TABLE is up to the user, but most of this work will be done using SQL code. In our example, we can assess the PERSON table and pick out the column in which we have information to perform FieldSet mapping. 
 
 ## Mapping Example
 
-To start we are going to assess the OMOP.Person and the OMOP.Death table, and determine if a source column can be mapped to a FHIR node. We can quickly see that many columns are skipped for either not having data, or not applicable to a FHIR node.
+To start we are going to assess the OMOP.Person and determine if a source column can be mapped to a FHIR node. We can quickly see that many columns are skipped for either not having data, or not applicable to a FHIR node.
 
 |     SOURCE COLUMN                  |     Sample Data                |     Action    |     Node                            |
 |------------------------------------|--------------------------------|---------------|-------------------------------------|
@@ -33,6 +33,8 @@ To start we are going to assess the OMOP.Person and the OMOP.Death table, and de
 |     ETHNICITY_SOURCE_CONCEPT_ID    |     [NULL]                     |     Skip      |                                     |
 
 ## OMOP Person Table SQL Table
+
+Using the mappings that we did above, we then convert that logic into SQL code that we can run in our database. An example of this is shown below for the OMOP Person Table. The data is initially landed into a relational FHIR format. The SQL code for setting up this relational format is [here](https://github.com/NCTraCSIDSci/camp-fhir/tree/master/CAMP-FHIR/src/main/resources/SQL/ResourceSQL)
 
 ```sql
 CREATE OR REPLACE VIEW OMOP.PERSON 
