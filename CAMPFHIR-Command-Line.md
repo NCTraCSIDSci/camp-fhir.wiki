@@ -41,3 +41,15 @@ To run CAMP FHIR after setting up database schema and configuration file, open a
 
 ## CAMPFHIR Docker File
 
+A Dockerfile is provided in the release. This is intended to show how one might setup CAMP FHIR to run within a Docker container rather than to provide a definitive configuration for using CAMP FHIR within Docker. You may need to edit the Dockerfile to suit the specific needs of your project.
+```docker
+FROM eclipse-temurin
+COPY CAMPFHIR.jar CAMPFHIR.jar
+COPY config.json config.json
+RUN mkdir -p FHIR_OUTPUT
+RUN mkdir -p TESTING_DATA
+COPY FHIR_OUTPUT FHIR_OUTPUT
+COPY TESTING_DATA TESTING_DATA
+CMD ["java","-jar","CAMPFHIR.jar", "config.json"]
+```
+
