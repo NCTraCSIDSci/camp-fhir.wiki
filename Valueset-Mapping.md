@@ -2,7 +2,7 @@
 
 ValueSet mapping is the translation of a given common data model value,i.e. an Ambulatory Visit encounter type (field ENC_TYPE) in OMOP CDM is concept_code ‘OP’ (concept_id = 9202), and the equivalent value (or code) in HL7 FHIR is 'AMB'. In ValueSet mapping, CAMPFHIR must know that OP=AMB. These mappings may be less obvious and require subject matter experts or other domain knowledge to recognize that these two values are semantically the same or similar.
 
-CAMPFHIR handles ValueSet mapping using YOUR relational database management system (RDBMS) by offering database TABLES that users run inside their RDBMS, likely the same database that hosts a user’s common data model.
+CAMPFHIR handles ValueSet mapping using YOUR relational database management system (RDBMS) by offering database TABLES that users run inside their RDBMS, likely the same database that hosts a user’s common data model. Below we will walk through a mapping example using the demo data that we provide as part of our releases.
 
 ## CAMPFHIR Mapping Table
 In the CAMPFHIR Workspace, the schema ‘CAMPFHIR’ contains a table named ‘CAMPFHIR_MAPPING_VALUESET’ this is the tabled that FieldSet Mapping View should be joined to for value code mappings. While some values may appear to semantically match (PERSON.GENDER for example), using the CAMPFHIR.CAMPFHIR_MAPPING_VALUESET table allows that code to expand with additional metadata needed by FHIR.  Let us look at an example of gender mapping from OMOP.PERSON:
