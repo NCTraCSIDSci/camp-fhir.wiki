@@ -37,7 +37,7 @@ If you are planning on using relational data for your input you will need to ent
 
 ## Running CAMPFHIR
 
-To run CAMP FHIR after setting up database schema and configuration file, open a terminal and run java -jar CAMPFHIR.jar. This will run CAMP FHIR using the configuration file you provided and output data into either the database you specified or the folder you entered.
+To run CAMP FHIR after setting up database schema and configuration file, open a terminal and run `java -jar CAMPFHIR.jar`. This will run CAMP FHIR using the configuration file you provided and output data into either the database you specified or the folder you entered.
 
 ## CAMPFHIR Docker File
 
