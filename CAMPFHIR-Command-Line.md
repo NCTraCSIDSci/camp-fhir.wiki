@@ -1,6 +1,6 @@
-## What is the Command Line Version?
-
 If you prefer to have a Graphical User Interface walk you through the process of configuring and running CAMPFHIR that documentation is available [here](https://github.com/NCTraCSIDSci/camp-fhir/wiki/CAMPFHIR-GUI).
+
+## What is the Command Line Version?
 
 The command line version of CAMP FHIR contains the following assets:
 
