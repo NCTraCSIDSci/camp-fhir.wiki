@@ -1,4 +1,4 @@
-If you prefer to have a Graphical User Interface walk you through the process of configuring and running CAMPFHIR that documentation is available [here](https://github.com/NCTraCSIDSci/camp-fhir/wiki/CAMPFHIR-GUI).
+If you have experience with JSON and would prefer to edit and run CAMP FHIR from a terminal that documentation is available under [CAMPFHIR Command Line](https://github.com/NCTraCSIDSci/camp-fhir/wiki/CAMPFHIR-Command-Line).
 
 ## What is included in the Graphical User Interface
 
