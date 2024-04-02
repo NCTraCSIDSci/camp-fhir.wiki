@@ -11,7 +11,7 @@ The majority of the files found in this release are to aid in the creation of a 
 
 ## CAMP FHIR Configuration File
 
-If you are planning on using relational data for your input you will need to enter the input database details (denoted by an initial i) and output folder location and file type (denoted by an initial o). If you instead are planning on consuming FHIR you should enter the details for the input folder and file type (denoted by an initial i) and the output database connection details (denoted by an inital o). Please note that database must be setup and your data mapped to the relational form of FHIR detailed here before you can proceed. The details of how to perform that mapping process is laid out in our wiki here 
+If you are planning on using relational data for your input you will need to enter the input database details (denoted by an initial i) and output folder location and file type (denoted by an initial o). If you instead are planning on consuming FHIR you should enter the details for the input folder and file type (denoted by an initial i) and the output database connection details (denoted by an inital o). Please note that database must be setup and your data mapped to the relational form of FHIR detailed here before you can proceed. The details of how to perform that mapping process is laid out in our wiki here: [fieldset mapping](https://github.com/NCTraCSIDSci/camp-fhir/wiki/Fieldset-Mapping) and 
 
 ```json
 {
