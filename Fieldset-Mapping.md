@@ -1,0 +1,68 @@
+## What is Fieldset Mapping?
+
+FieldSet mapping is the translation of a given common data model field,i.e. birth date in OMOP Common Data Model is BIRTH_DATETIME and the equivalent field (or node) in HL7 FHIR is birthDate. In FieldSet mapping, CAMPFHIR has to know that BIRTH_DATETIME = birthDate, and while it may appear obvious to a human, those 2 fields are syntactically different. Additionally, we handle formatting and conditional logic in the FieldSet mapping stage.
+CAMPFHIR handles FieldSet mapping using A relational database management system (RDBMS) by offering database VIEWS that users run inside their RDBMS, likely the same database that hosts a user’s common data model. We call these VIEWS of each HL7 FHIR resource ‘relational FHIR.’ A relational FHIR table is very wide (many columns) as it serves as a placeholder for each possible node in a FHIR resource. It is recommended to assay what data is available to map from, rather than examining each FHIR node.
+In this guide we are going to do FieldSet mapping for the FHIR resource ‘Patient’, including an extension for a patient’s race and ethnicity. The outcome of FieldSet mapping is a new database object, whether VIEW or a TABLE is up to the user, but most of this work will be done using SQL code. In our example, we can assess the PERSON table and pick out the column in which we have information to perform FieldSet mapping. 
+
+## Mapping Example
+
+To start we are going to assess the OMOP.Person and the OMOP.Death table, and determine if a source column can be mapped to a FHIR node. We can quickly see that many columns are skipped for either not having data, or not applicable to a FHIR node.
+
+|     SOURCE COLUMN                  |     Sample Data                |     Action    |     Node                            |
+|------------------------------------|--------------------------------|---------------|-------------------------------------|
+|     PERSON_ID                      |     1                          |     Map       |     Patient.ID                      |
+|     GENDER_CONCEPT_ID              |     8507                       |     Map       |     Patient.Gender                  |
+|     YEAR_OF_BIRTH                  |     1981                       |     Map       | Patient.BirthDate                   |
+|     MONTH_OF_BIRTH                 |     1                          | Map           | Patient.BirthDate                   |
+|     DAY_OF_BIRTH                   |     7                          | Map           | Patient.BirthDate                   |
+|     BIRTH_DATETIME                 |     1981-01-07 00:00:00.000    |     Map       |     Patient.BirthDate               |
+|     DEATH_DATE*                    |     2003-05-26                 |     Map       |     Patient.DeceasedDateTimeType    |
+|     RACE_CONCEPT_ID                |     8527                       |     Map       |     Patient.Race.X                  |
+|     ETHNICITY_CONCEPT_ID           |     38003563                   |     Map       |     Patient.Ethnicity.X             |
+|     LOCATION_ID                    |     [NULL]                     |     Skip      |                                     |
+|     PROVIDER_ID                    |     [NULL]                     |     Skip      |                                     |
+|     CARE_SITE_ID                   |     [NULL]                     |     Skip      |                                     |
+|     PERSON_SOURCE_VALUE            |     [NULL]                     |     Skip      |                                     |
+|     GENDER_SOURCE_VALUE            |     M                          |     Skip      |                                     |
+|     GENDER_SOURCE_CONCEPT_ID       |     8507                       |     Skip      |                                     |
+|     RACE_SOURCE_VALUE              |     [NULL]                     |     Skip      |                                     |
+|     RACE_SOURCE_CONCEPT_ID         |     [NULL]                     |     Skip      |                                     |
+|     ETHNICITY_SOURCE_VALUE         |     [NULL]                     |     Skip      |                                     |
+|     ETHNICITY_SOURCE_CONCEPT_ID    |     [NULL]                     |     Skip      |                                     |
+
+## OMOP Person Table SQL Table
+
+```sql
+CREATE OR REPLACE VIEW OMOP.PERSON 
+AS
+SELECT
+    ROW_NUMBER() OVER (ORDER BY "ID") AS "PERSON_ID",
+    CAST("CMV1"."LOCAL_IN_CODE" AS INTEGER) AS "GENDER_CONCEPT_ID",
+    EXTRACT(YEAR FROM FORMATDATETIME(PARSEDATETIME(REPLACE("CVP"."PNT_BIRTHDT", '"', ''), 'EEE, d MMM yyyy HH:mm:ss z', 'en', 'GMT'), 'yyyy-MM-dd HH:mm:ss', 'en', 'GMT')) AS "YEAR_OF_BIRTH",
+    EXTRACT(MONTH FROM FORMATDATETIME(PARSEDATETIME(REPLACE("CVP"."PNT_BIRTHDT", '"', ''), 'EEE, d MMM yyyy HH:mm:ss z', 'en', 'GMT'), 'yyyy-MM-dd HH:mm:ss', 'en', 'GMT')) AS "MONTH_OF_BIRTH",
+    EXTRACT(DAY FROM FORMATDATETIME(PARSEDATETIME(REPLACE("CVP"."PNT_BIRTHDT", '"', ''), 'EEE, d MMM yyyy HH:mm:ss z', 'en', 'GMT'), 'yyyy-MM-dd HH:mm:ss', 'en', 'GMT')) AS "DAY_OF_BIRTH",
+    CAST(FORMATDATETIME(PARSEDATETIME(REPLACE("CVP"."PNT_BIRTHDT", '"', ''), 'EEE, d MMM yyyy HH:mm:ss z', 'en', 'GMT'), 'yyyy-MM-dd', 'en', 'GMT') AS TIMESTAMP) AS "BIRTH_DATETIME",
+    CAST("CMV2"."LOCAL_IN_CODE" AS INTEGER) AS "RACE_CONCEPT_ID",
+    CAST("CMV3"."LOCAL_IN_CODE" AS INTEGER) AS "ETHNICITY_CONCEPT_ID",
+    NULL AS "LOCATION_ID",
+    NULL AS "PROVIDER_ID",
+    NULL AS "CARE_SITE_ID",
+    "CVP"."ID" AS "PERSON_SOURCE_VALUE",
+    "CVP"."PNT_GENDER" AS "GENDER_SOURCE_VALUE",
+    NULL AS "GENDER_SOURCE_CONCEPT_ID",
+    "CVP"."PNT_RACE_DISPLAY" AS "RACE_SOURCE_VALUE",
+    "CVP"."PNT_RACE" AS "RACE_SOURCE_CONCEPT_ID",
+    "CVP"."PNT_ETH_DISPLAY" AS "ETHNICITY_SOURCE_VALUE",
+    "CVP"."PNT_ETH" AS "ETHNICITY_SOURCE_CONCEPT_ID"
+FROM "CAMPFHIR"."PATIENT" "CVP"
+LEFT OUTER JOIN "CAMPFHIR"."CAMPFHIR_MAPPING_VALUESET" "CMV1"
+    ON ("CMV1"."LOCAL_COLUMN" = 'gender_concept_id')
+    AND ("CVP"."PNT_GENDER" = "CMV1"."FHIR_OUT_CODE")
+LEFT OUTER JOIN "CAMPFHIR"."CAMPFHIR_MAPPING_VALUESET" "CMV2"
+    ON ("CMV2"."LOCAL_COLUMN" = 'race_concept_id')
+    AND ("CVP"."PNT_RACE" = "CMV2"."FHIR_OUT_CODE")
+LEFT OUTER JOIN "CAMPFHIR"."CAMPFHIR_MAPPING_VALUESET" "CMV3"
+    ON ("CMV3"."LOCAL_COLUMN" = 'ethnicity_concept_id')
+    AND ("CVP"."PNT_ETH" = "CMV3"."FHIR_OUT_CODE");
+```
+
