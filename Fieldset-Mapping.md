@@ -10,27 +10,27 @@ In this guide we are going to do FieldSet mapping for the FHIR resource ‘[Pati
 
 To start we are going to assess the OMOP.Person and determine if a source column can be mapped to a FHIR node. We can quickly see that many columns are skipped for either not having data, or not applicable to a FHIR node.
 
-|     SOURCE COLUMN                  |     Sample Data                |     Action    |     Node                            |
-|------------------------------------|--------------------------------|---------------|-------------------------------------|
-|     PERSON_ID                      |     1                          |     Map       |     Patient.ID                      |
-|     GENDER_CONCEPT_ID              |     8507                       |     Map       |     Patient.Gender                  |
-|     YEAR_OF_BIRTH                  |     1981                       |     Map       | Patient.BirthDate                   |
-|     MONTH_OF_BIRTH                 |     1                          | Map           | Patient.BirthDate                   |
-|     DAY_OF_BIRTH                   |     7                          | Map           | Patient.BirthDate                   |
-|     BIRTH_DATETIME                 |     1981-01-07 00:00:00.000    |     Map       |     Patient.BirthDate               |
-|     DEATH_DATE*                    |     2003-05-26                 |     Map       |     Patient.DeceasedDateTimeType    |
-|     RACE_CONCEPT_ID                |     8527                       |     Map       |     Patient.Race.X                  |
-|     ETHNICITY_CONCEPT_ID           |     38003563                   |     Map       |     Patient.Ethnicity.X             |
-|     LOCATION_ID                    |     [NULL]                     |     Skip      |                                     |
-|     PROVIDER_ID                    |     [NULL]                     |     Skip      |                                     |
-|     CARE_SITE_ID                   |     [NULL]                     |     Skip      |                                     |
-|     PERSON_SOURCE_VALUE            |     [NULL]                     |     Skip      |                                     |
-|     GENDER_SOURCE_VALUE            |     M                          |     Skip      |                                     |
-|     GENDER_SOURCE_CONCEPT_ID       |     8507                       |     Skip      |                                     |
-|     RACE_SOURCE_VALUE              |     [NULL]                     |     Skip      |                                     |
-|     RACE_SOURCE_CONCEPT_ID         |     [NULL]                     |     Skip      |                                     |
-|     ETHNICITY_SOURCE_VALUE         |     [NULL]                     |     Skip      |                                     |
-|     ETHNICITY_SOURCE_CONCEPT_ID    |     [NULL]                     |     Skip      |                                     |
+|     SOURCE COLUMN                  |     Sample Data                |     Action    |     FHIR Node                       |     CAMPFHIR Column Name     |
+|------------------------------------|--------------------------------|---------------|-------------------------------------|------------------------------|
+|     PERSON_ID                      |     1                          |     Map       |     Patient.ID                      |     id                       |
+|     GENDER_CONCEPT_ID              |     8507                       |     Map       |     Patient.Gender                  |     Pnt_Gender               |
+|     YEAR_OF_BIRTH                  |     1981                       |     Skip      |                                     |                              |
+|     MONTH_OF_BIRTH                 |     1                          |     Skip      |                                     |                              |
+|     DAY_OF_BIRTH                   |     7                          |     Skip      |                                     |                              |
+|     BIRTH_DATETIME                 |     1981-01-07 00:00:00.000    |     Map       |     Patient.BirthDate               |     Pnt_BirthDt              |
+|     DEATH_DATE*                    |     2003-05-26                 |     Map       |     Patient.DeceasedDateTimeType    |     Pnt_DeceasedDtTimeTyp    |
+|     RACE_CONCEPT_ID                |     8527                       |     Map       |     Patient.Race.X                  |     Pnt_Race                 |
+|     ETHNICITY_CONCEPT_ID           |     38003563                   |     Map       |     Patient.Ethnicity.X             |     Pnt_Eth                  |
+|     LOCATION_ID                    |     [NULL]                     |     Skip      |                                     |                              |
+|     PROVIDER_ID                    |     [NULL]                     |     Skip      |                                     |                              |
+|     CARE_SITE_ID                   |     [NULL]                     |     Skip      |                                     |                              |
+|     PERSON_SOURCE_VALUE            |     [NULL]                     |     Skip      |                                     |                              |
+|     GENDER_SOURCE_VALUE            |     M                          |     Skip      |                                     |                              |
+|     GENDER_SOURCE_CONCEPT_ID       |     8507                       |     Skip      |                                     |                              |
+|     RACE_SOURCE_VALUE              |     [NULL]                     |     Skip      |                                     |                              |
+|     RACE_SOURCE_CONCEPT_ID         |     [NULL]                     |     Skip      |                                     |                              |
+|     ETHNICITY_SOURCE_VALUE         |     [NULL]                     |     Skip      |                                     |                              |
+|     ETHNICITY_SOURCE_CONCEPT_ID    |     [NULL]                     |     Skip      |                                     |                              |
 
 ## OMOP Person Table SQL Table
 
