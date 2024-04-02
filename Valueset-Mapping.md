@@ -12,13 +12,12 @@ In the CAMPFHIR Workspace, the schema ‘CAMPFHIR’ contains a table named ‘C
 |     8507                 |     8507                        |     M                      |
 |     8532                 |     8532                        |     F                      |
 
-We can see from this data, that we have two rows that represent gender, with three columns of options to map. We only need 1 source column for mapping. While it may be tempting (and perhaps acceptable) to choose GENDER_SOURCE_VALUE to map, the _SOURCE_ columns are more for data lineage than representing the intended value, which is GENDER_CONCEPT_ID. Note that this a feature benefit of the OMOP data model and user’s would choose the best source value from their data.
+We can see from this data, that we have two rows that represent gender, with three columns of options to map. We only need 1 source column for mapping. While it may be tempting (and perhaps acceptable) to choose GENDER_SOURCE_VALUE to map, the _SOURCE_ columns are more for data lineage than representing the intended value, which is GENDER_CONCEPT_ID. Note that this a feature benefit of the OMOP data model and user’s would choose the best source value from their data. An example of how the mapping for OMOP is provided below:
 
-|     SOURCE                       |     TARGET       |                                          |                                                           |                            |
-|----------------------------------|------------------|------------------------------------------|-----------------------------------------------------------|----------------------------|
-|     PERSON. GENDER_CONCEPT_ID    |     FHIR code    |     FHIR char (character description)    |     FHIR System                                           |     fhir_urn_oid_system    |
-|     8507                         |     male         |     Male                                 |     http://hl7.org/fhir/ValueSet/administrative-gender    |     NULL                   |
-|      8532                        |     female       |     Female                               |     http://hl7.org/fhir/ValueSet/administrative-gender    |     NULL                   |
+|     local_source       |     local_table    |     local_column    |     local_in_code    |     local_in_char    |     fhir_out_code    |     fhir_out_char    |     fhir_system                                    |     fhir_urn_oid_system    |     fhir_out_column    |     comments    |
+|------------------------|--------------------|---------------------|----------------------|----------------------|----------------------|----------------------|----------------------------------------------------|----------------------------|------------------------|-----------------|
+| OMOP                   | PERSON             | GENDER_CONCEPT_ID   | 8507                 | M                    |  male                | Male                 | http://hl7.org/fhir/ValueSet/administrative-gender | NULL                       | PAT_GENDER             |         NULL    |
+| OMOP                   | PERSON             | GENDER_CONCEPT_ID   | 8532                 | F                    |         female       |         Female       | http://hl7.org/fhir/ValueSet/administrative-gender | NULL                       | PAT_GENDER             |         NULL    |
 
 ## Example SQL Mapping Code
 
